@@ -26,7 +26,7 @@ export function ReviewCard(props: { internship: Internship; entry: Entry; onDone
 
   const review = async (approve: boolean) => {
     if (!publicKey) return;
-    const label = approve ? t.supervisor.txApprove(day) : t.supervisor.txReject(day);
+    const label = () => (approve ? t.supervisor.txApprove(day) : t.supervisor.txReject(day));
     const signature = await tx.run(label, async () => [
       await reviewEntryIx(program, {
         internship: internship.address,

@@ -55,13 +55,13 @@ export function BackdateDemo({ internship, entries }: Props) {
         internship: internship.address,
         intern: publicKey,
         periodIndex,
-        summary: 'Backdated page (demo)',
+        summary: t.intern.backdateSummary,
         detailHash: EMPTY_HASH,
       });
       const simulation = await simulateInstructions(connection, publicKey, [instruction]);
       const refusal = simulation.ok
-        ? null
-        : explainError(new TxError('Simulation failed', { logs: simulation.logs, txError: simulation.err }));
+          ? null
+          : explainError(new TxError(t.intern.simulationFailed, { logs: simulation.logs, txError: simulation.err }));
       // The lines where the program explains its refusal.
       const keyLogs = simulation.logs.filter((line) => line.includes('AnchorError') || line.includes('failed:'));
       setState({ phase: 'done', refusal, keyLogs });

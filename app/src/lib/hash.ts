@@ -7,7 +7,7 @@
 //
 // The intern keeps the salt and the text together in one saved file (see proofFileText below).
 // With that file, anyone can later check that the text is exactly what was fingerprinted.
-import { t } from '../strings';
+import { en, id, t } from '../strings';
 import { fromHex, toHex, utf8 } from './bytes';
 
 /** 32 zero bytes: stored when the intern attaches no full text. */
@@ -59,17 +59,18 @@ export interface PageProof {
   text: string;
 }
 
-const SALT_LABEL = 'Salt:';
-const TEXT_LINE = '--- Full text (everything below this line) ---';
+const saltLabels = [...new Set([id.language.proofFile.salt, en.language.proofFile.salt])];
+const textLines = [...new Set([id.language.proofFile.textLine, en.language.proofFile.textLine])];
 
 /** The file's contents. Plain text, so it opens in any text editor. */
 export function proofFileText(proof: PageProof): string {
+  const labels = t.language.proofFile;
   return [
-    'Paraf page file. Keep it private: it holds your full text.',
-    `Internship: ${proof.internship}`,
-    `Day: ${proof.day}`,
-    `${SALT_LABEL} ${toHex(proof.salt)}`,
-    TEXT_LINE,
+    labels.title,
+    `${labels.internship} ${proof.internship}`,
+    `${labels.day} ${proof.day}`,
+    `${labels.salt} ${toHex(proof.salt)}`,
+    labels.textLine,
     proof.text,
     '',
   ].join('\n');
@@ -78,11 +79,12 @@ export function proofFileText(proof: PageProof): string {
 /** Reads a saved page file back into its salt and text. Returns null when it is not a Paraf page file. */
 export function readProofFile(fileText: string): { salt: Uint8Array; text: string } | null {
   const lines = fileText.replace(/\r\n/g, '\n').split('\n');
-  const textLine = lines.findIndex((line) => line.trim() === TEXT_LINE);
+  const textLine = lines.findIndex((line) => textLines.includes(line.trim()));
   if (textLine < 0) return null;
-  // The salt is in the lines above the text, written as hex ("3fa2…").
-  const saltLine = lines.slice(0, textLine).find((line) => line.startsWith(SALT_LABEL));
-  const salt = saltLine ? fromHex(saltLine.slice(SALT_LABEL.length).trim()) : null;
+  const beforeText = lines.slice(0, textLine);
+  const saltLabel = saltLabels.find((label) => beforeText.some((line) => line.startsWith(label)));
+  const saltLine = saltLabel ? beforeText.find((line) => line.startsWith(saltLabel)) : undefined;
+  const salt = saltLabel && saltLine ? fromHex(saltLine.slice(saltLabel.length).trim()) : null;
   if (!salt || salt.length !== SALT_BYTES) return null;
   return { salt, text: lines.slice(textLine + 1).join('\n') };
 }

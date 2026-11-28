@@ -1,6 +1,6 @@
 // Turning raw values (addresses, seconds, lamports) into text people can read, and back.
 import { PublicKey } from '@solana/web3.js';
-import { t } from '../strings';
+import { getLocale, t } from '../strings';
 
 const LAMPORTS_PER_SOL = 1_000_000_000n;
 
@@ -72,9 +72,9 @@ export function reasonLabel(code: number): string {
   return t.reasons[code] ?? t.unknownReason(code);
 }
 
-/** Date and time in the viewer's time zone, Indonesian style. Seconds help with short demo days. */
+/** Date and time in the viewer's time zone, in the app's current language. Seconds help with short demo days. */
 export function formatDateTime(unixSeconds: number, withSeconds = false): string {
-  return new Date(unixSeconds * 1000).toLocaleString('id-ID', {
+  return new Date(unixSeconds * 1000).toLocaleString(getLocale() === 'en' ? 'en-US' : 'id-ID', {
     dateStyle: 'medium',
     timeStyle: withSeconds ? 'medium' : 'short',
   });

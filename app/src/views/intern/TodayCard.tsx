@@ -74,7 +74,7 @@ export function TodayCard({ internship, entries, onChanged }: Props) {
       ? { internship: internship.address.toBase58(), day: periodIndex + 1, salt: newSalt(), text }
       : null;
     setProof(pageProof);
-    const signature = await tx.run(t.intern.txSubmit(periodIndex + 1), async () => {
+    const signature = await tx.run(() => t.intern.txSubmit(periodIndex + 1), async () => {
       // The fingerprint is computed here in the browser; the full text never leaves this device.
       const detailHash = pageProof ? await fingerprint(pageProof.salt, pageProof.text) : EMPTY_HASH;
       return [

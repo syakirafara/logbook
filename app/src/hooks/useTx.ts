@@ -26,7 +26,7 @@ export function useTx() {
 
   /** Builds the instructions, then simulates, signs, sends and confirms. Returns the signature, or null. */
   const run = useCallback(
-    async (label: string, build: () => Promise<TransactionInstruction[]>): Promise<string | null> => {
+    async (label: () => string, build: () => Promise<TransactionInstruction[]>): Promise<string | null> => {
       if (!publicKey) {
         setState({ phase: 'failed', error: { title: t.errors.connectFirst } });
         return null;

@@ -11,7 +11,7 @@ export function RecentTransactions() {
       {items.map((item) => (
         <div key={item.id} className={`toast ${item.ok ? 'toast-ok' : 'toast-failed'}`}>
           <div className="toast-text">
-            <strong>{item.label}</strong>
+            <strong>{item.label()}</strong>
             <span>{item.ok ? t.tx.done : t.tx.failed}</span>
             <a href={explorerTx(item.signature)} target="_blank" rel="noreferrer">
               {t.tx.viewTx} <span className="mono">{shortAddress(item.signature, 6)}</span>
