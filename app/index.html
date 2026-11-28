@@ -12,6 +12,8 @@
       try {
         var savedTheme = localStorage.getItem('paraf-theme');
         if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme;
+        var savedLang = localStorage.getItem('paraf-locale');
+        if (savedLang === 'id' || savedLang === 'en') document.documentElement.lang = savedLang;
       } catch (e) {}
     </script>
   </head>

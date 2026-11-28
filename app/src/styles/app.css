@@ -178,6 +178,39 @@ a:hover {
   padding: 3px 9px;
 }
 
+.language-toggle {
+  display: inline-flex;
+  flex: none;
+  overflow: hidden;
+  background: var(--surface);
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--radius-small);
+  box-shadow: var(--shadow-small);
+}
+
+.language-toggle button {
+  min-width: 42px;
+  height: 42px;
+  padding: 0 10px;
+  background: transparent;
+  color: var(--muted);
+  border: 0;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.language-toggle button + button {
+  border-left: var(--border-width) solid var(--line);
+}
+
+.language-toggle button[aria-pressed='true'] {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
 .main {
   width: 100%;
   max-width: 1040px;
@@ -321,7 +354,7 @@ a:hover {
 }
 
 .wallet-adapter-modal-title::after {
-  content: 'Pilih dompet Solana untuk melanjutkan';
+  content: var(--wallet-modal-title, 'Pilih dompet Solana untuk melanjutkan');
   font-size: 22px;
   font-weight: 700;
 }

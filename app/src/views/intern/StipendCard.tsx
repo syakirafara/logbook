@@ -32,7 +32,7 @@ export function StipendCard({ internship, entries, onChanged }: Props) {
 
   const claim = async () => {
     if (!publicKey) return;
-    const signature = await tx.run(t.intern.txClaim, async () => [
+    const signature = await tx.run(() => t.intern.txClaim, async () => [
       await claimStipendIx(program, { internship: internship.address, intern: publicKey }),
     ]);
     if (signature) onChanged();

@@ -57,10 +57,10 @@ export function Hero({ onGo }: { onGo: (tab: TabId) => void }) {
             <div className="sample-page" aria-hidden="true">
               <div className="sample-head">
                 <strong>{t.common.day(3)}</strong>
-                <span>Rabu, 08.00</span>
+                <span>{t.hero.sample.time}</span>
               </div>
-              <p className="sample-line">Membantu input data wajib pajak dan merapikan arsip.</p>
-              <p className="sample-line short">Belajar membuat laporan bulanan.</p>
+              <p className="sample-line">{t.hero.sample.line1}</p>
+              <p className="sample-line short">{t.hero.sample.line2}</p>
               <ol className="sample-week">
                 {SAMPLE_WEEK.map((state, i) => (
                   <li key={i} className={`cell state-${state}`}>

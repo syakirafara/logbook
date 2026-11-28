@@ -3,7 +3,7 @@ import { createContext, useContext } from 'react';
 /** One sent transaction, shown in the "Recent transactions" list with an Explorer link. */
 export interface TxLogItem {
   id: number;
-  label: string;
+  label: () => string;
   signature: string;
   ok: boolean;
 }

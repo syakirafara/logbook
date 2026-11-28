@@ -12,6 +12,7 @@ import { TxLogProvider } from './components/TxLogProvider';
 import { WalletSetup } from './components/WalletSetup';
 import { PROGRAM_ID, PROGRAM_ID_PROBLEM } from './config';
 import { isTabId, type TabId } from './lib/tabs';
+import { useLocale } from './hooks/useLocale';
 import { getUrlParam, setUrlParam } from './lib/url';
 import { t } from './strings';
 import { InternView } from './views/intern/InternView';
@@ -29,6 +30,7 @@ function initialTab(): TabId {
 
 export default function App() {
   const [tab, setTab] = useState<TabId>(initialTab);
+  const locale = useLocale();
 
   const changeTab = (next: TabId) => {
     setTab(next);
@@ -51,7 +53,7 @@ export default function App() {
       <ChainClockProvider>
         <TxLogProvider>
           <StampProvider>
-            <div className="app">
+            <div className="app" key={locale}>
               <Header />
               <main className="main">
                 {PROGRAM_ID ? (

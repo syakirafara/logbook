@@ -19,7 +19,7 @@ export function FinalizeButton(props: { internship: Internship; entry: Entry; on
   const { showStamp } = useStamp();
 
   const finalize = async () => {
-    const signature = await tx.run(t.finalize.tx(entry.periodIndex + 1), async () => [
+    const signature = await tx.run(() => t.finalize.tx(entry.periodIndex + 1), async () => [
       await finalizeEntryIx(program, { internship: internship.address, entry: entry.address }),
     ]);
     if (signature) showStamp('autoApproved');

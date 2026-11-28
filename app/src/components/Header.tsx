@@ -1,5 +1,6 @@
 import { WalletButton } from './WalletButton';
 import { t } from '../strings';
+import { LanguageToggle } from './LanguageToggle';
 import { Logo } from './Logo';
 import { ThemeToggle } from './ThemeToggle';
 
@@ -18,6 +19,7 @@ export function Header() {
         </div>
         <div className="header-actions">
           <span className="network-badge">{t.app.network}</span>
+          <LanguageToggle />
           <ThemeToggle />
           <WalletButton />
         </div>

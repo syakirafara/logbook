@@ -29,17 +29,16 @@ import {
 } from './registerForm';
 import { RegisterSuccess } from './RegisterSuccess';
 
-const dayOptions = (Object.keys(DAY_PRESETS) as DayPreset[]).map((value) => ({
-  value,
-  label: t.register.dayPresets[value],
-}));
-const reviewOptions = (Object.keys(REVIEW_PRESETS) as ReviewPreset[]).map((value) => ({
-  value,
-  label: t.register.reviewPresets[value],
-}));
-
 /** Coordinator view: create an internship (register_internship). */
 export function RegisterView({ onOpenVerify }: { onOpenVerify: (internship: string) => void }) {
+  const dayOptions = (Object.keys(DAY_PRESETS) as DayPreset[]).map((value) => ({
+    value,
+    label: t.register.dayPresets[value],
+  }));
+  const reviewOptions = (Object.keys(REVIEW_PRESETS) as ReviewPreset[]).map((value) => ({
+    value,
+    label: t.register.reviewPresets[value],
+  }));
   const { publicKey } = useWallet();
   const { program } = useParaf();
   const { now } = useChainClock();
@@ -101,7 +100,7 @@ export function RegisterView({ onOpenVerify }: { onOpenVerify: (internship: stri
     // It is one of the seeds, so it decides the internship's address.
     const internshipId = BigInt(Date.now());
     const address = internshipPda(program.programId, coordinator, internshipId);
-    const signature = await tx.run(t.register.txLabel, async () => [
+    const signature = await tx.run(() => t.register.txLabel, async () => [
       await registerInternshipIx(program, { coordinator, internshipId, ...values }),
     ]);
     if (signature) setCreated({ address, signature });
